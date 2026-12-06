@@ -95,5 +95,15 @@ export default function Home() {
         </p>
       </div>
     </div>
+<h2>Contact</h2>
+      <p>
+        <a href="https://wa.me/919885562230" target="_blank" rel="noopener noreferrer">
+          Chat on WhatsApp
+        </a>
+        {' · '}
+        <a href="https://www.linkedin.com/in/vyasvishal6/" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </p>
   );
 }
