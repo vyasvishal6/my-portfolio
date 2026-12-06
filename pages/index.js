@@ -62,6 +62,16 @@ export default function Home() {
       </ul>
       <h2>Education</h2>
       <div>MBA (Ongoing) &amp; BBA | Masterji Degree &amp; PG College</div>
+        <h2>Licenses &amp; Certifications</h2>
+      <div>
+        <strong>be10X AI Tools Workshop Certificate</strong>
+        <div>House Of Edtech · Issued Nov 2026</div>
+        <div>Credential ID: deb8c1de-4acd-45a2-af23-45ce7b1a490f</div>
+      </div>
+      <div style={{ marginTop: '0.75rem' }}>
+        <strong>McKinsey.org Forward Program</strong>
+        <div>McKinsey &amp; Company · Issued Jul 2025</div>
+      </div>
         <h2>Projects</h2>
       <div>
         <strong>Personal Portfolio &amp; Web Publishing Workflow (GitHub &amp; Vercel)</strong>
