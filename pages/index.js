@@ -72,7 +72,8 @@ export default function Home() {
         <strong>McKinsey.org Forward Program</strong>
         <div>McKinsey &amp; Company · Issued Jul 2025</div>
       </div>
-        <h2>Projects</h2>
+
+      <h2>Projects</h2>
       <div>
         <strong>Personal Portfolio &amp; Web Publishing Workflow (GitHub &amp; Vercel)</strong>
         <p>
