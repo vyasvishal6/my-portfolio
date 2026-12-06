@@ -94,7 +94,6 @@ export default function Home() {
           </a>
         </p>
       </div>
-    </div>
 <h2>Contact</h2>
       <p>
         <a href="https://wa.me/919885562230" target="_blank" rel="noopener noreferrer">
@@ -105,5 +104,6 @@ export default function Home() {
           LinkedIn
         </a>
       </p>
+</div>
   );
 }
