@@ -39,7 +39,7 @@ export default function Home() {
       <h2>About Me</h2>
       <p>
         I'm a dedicated Customer Support and Tech Support specialist with experience at Amazon and expertise in phone, chat, and email support for domestic and international customers.<br />
-        Currently pursuing a BBA at Masterji Degree &amp; PG College.<br />
+        BBA graduate, currently pursuing an MBA at Masterji Degree &amp; PG College.<br />
         Always learning, problem-solving, and helping businesses grow.
       </p>
       <h2>Skills</h2>
@@ -61,7 +61,28 @@ export default function Home() {
         <li>Managed customer support for e-commerce (email, chat, phone)</li>
       </ul>
       <h2>Education</h2>
-      <div>BBA (Ongoing) | Masterji Degree &amp; PG College</div>
+      <div>MBA (Ongoing) &amp; BBA | Masterji Degree &amp; PG College</div>
+        <h2>Projects</h2>
+      <div>
+        <strong>Personal Portfolio &amp; Web Publishing Workflow (GitHub &amp; Vercel)</strong>
+        <p>
+          Built, version-controlled, and deployed a personal portfolio web app using Next.js, GitHub, and Vercel,
+          including custom metadata, Open Graph preview tags, and favicon configuration.
+        </p>
+        <ul>
+          <li>Managed source updates and commits on GitHub with automatic deployments via Vercel</li>
+          <li>Hands-on exploration of web publishing workflows, metadata/favicon setup, and emerging tech tools</li>
+        </ul>
+        <p>
+          <a href="https://github.com/vyasvishal6/my-portfolio" target="_blank" rel="noopener noreferrer">
+            GitHub Repository
+          </a>
+          {' · '}
+          <a href="https://my-portfolio-sigma-seven-45.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Live Portfolio
+          </a>
+        </p>
+      </div>
     </div>
   );
 }
