@@ -5,33 +5,35 @@ export default function Home() {
   return (
     <div style={{ maxWidth: '600px', margin: '40px auto', fontFamily: 'sans-serif', padding: '2rem', borderRadius: '18px', boxShadow: '0 6px 30px rgba(0,0,0,0.09)' }}>
       <Head>
-        <title>Vishal Vyas | Customer Support & Technical Specialist</title>
+        <title>Vishal Vyas | Customer Support &amp; Technical Specialist</title>
         <meta
           name="description"
-          content="Portfolio of Vishal Vyas — Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni."
+          content="Portfolio of Vishal Vyas – Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni."
         />
         <meta property="og:title" content="Vishal Vyas | Customer Support & Technical Specialist" />
         <meta
           property="og:description"
-          content="Portfolio of Vishal Vyas — Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni."
+          content="Portfolio of Vishal Vyas – Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni."
         />
         <meta property="og:image" content="https://my-portfolio-sigma-seven-45.vercel.app/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
         <meta property="og:url" content="https://my-portfolio-sigma-seven-45.vercel.app/" />
         <meta property="og:type" content="website" />
-        <link rel="icon" href="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
+        <link rel="icon" type="image/webp" href="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
+        <link rel="apple-touch-icon" href="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
       </Head>
       <Image
         src="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp"
         alt="Vishal Vyas"
-        width={128}
-        height={128}
+        width={120}
+        height={120}
         style={{
-          borderRadius: '64px',
-          marginBottom: '1.5em'
+          borderRadius: '50%',
+          objectFit: 'cover',
+          marginBottom: '1rem'
         }}
       />
-      <h1 style={{ color: '#4b3cff', marginBottom: '0.6em' }}>Vishal Vyas</h1>
-      <h3>Ex - Virtual Customer Support Associate at Amazon</h3>
+      <h1>Vishal Vyas</h1>
+      <h3>Customer Support &amp; Technical Specialist</h3>
       <p style={{ marginTop: '1em', fontSize: '1.1em' }}>Delivering exceptional customer experiences from Warangal, India.</p>
       <hr />
       <h2>About Me</h2>
