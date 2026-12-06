@@ -15,8 +15,8 @@ export default function Home() {
           property="og:description"
           content="Portfolio of Vishal Vyas – Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni."
         />
-        <meta property="og:image" content="https://my-portfolio-sigma-seven-45.vercel.app/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
-        <meta property="og:url" content="https://my-portfolio-sigma-seven-45.vercel.app/" />
+        <meta property="og:image" content="https://vyasvishal6.vercel.app/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
+        <meta property="og:url" content="https://vyasvishal6.vercel.app/" />
         <meta property="og:type" content="website" />
         <link rel="icon" type="image/webp" href="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
         <link rel="apple-touch-icon" href="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
@@ -89,7 +89,7 @@ export default function Home() {
             GitHub Repository
           </a>
           {' · '}
-          <a href="https://my-portfolio-sigma-seven-45.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <a href="https://vyasvishal6.vercel.app/" target="_blank" rel="noopener noreferrer">
             Live Portfolio
           </a>
         </p>
