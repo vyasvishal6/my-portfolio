@@ -1,480 +1,569 @@
 import Head from 'next/head';
 import { useState } from 'react';
 
+const EXPERIENCE = [
+  {
+    role: 'Senior Associate',
+    company: 'Tech Mahindra',
+    period: 'November 2025 – Present',
+    location: 'Hyderabad, Telangana, India',
+    points: [
+      'Deliver multichannel technical and customer support, troubleshooting incidents and resolving escalated cases.',
+      'Perform root-cause analysis and maintain strict adherence to SLA, quality, and CSAT standards.',
+      'Collaborate with internal teams to streamline incident management and improve MTTR.',
+    ],
+  },
+  {
+    role: 'Virtual Customer Service Associate',
+    company: 'Amazon',
+    period: 'September 2024 – March 2025',
+    location: 'India',
+    points: [
+      'Provided multichannel customer assistance across voice, chat, and email with a focus on first-contact resolution.',
+      'Investigated order, account, and technical issues using CRM and ticketing systems while maintaining SLA compliance.',
+    ],
+  },
+  {
+    role: 'Associate Account Management',
+    company: 'Sutherland',
+    period: 'November 2023 – December 2023',
+    location: 'India',
+    points: [
+      'Supported account management operations, client communications, and timely case resolution.',
+      'Maintained accurate CRM documentation and followed quality assurance guidelines.',
+    ],
+  },
+  {
+    role: 'Senior Annotator',
+    company: 'iMerit Technology',
+    period: 'January 2023 – August 2023',
+    location: 'India',
+    points: [
+      'Executed data annotation and AI quality control tasks to ensure high-precision training datasets.',
+      'Reviewed annotated outputs for compliance with project guidelines and supported process optimization.',
+    ],
+  },
+  {
+    role: 'Customer Service Associate',
+    company: 'Teleperformance',
+    period: 'July 2021 – May 2022',
+    location: 'India',
+    points: [
+      'Handled inbound customer inquiries, troubleshooting issues and delivering empathetic customer experience (CX).',
+      'Logged cases in CRM tools and escalated complex issues according to defined SLA workflows.',
+    ],
+  },
+];
+
+const EDUCATION = [
+  {
+    institution: 'Masterji Degree & PG College',
+    degree: 'Bachelor of Business Administration - BBA',
+  },
+  {
+    institution: 'SR Junior College',
+    degree: 'Intermediate (10+2), Maths Physics Chemistry',
+  },
+  {
+    institution: 'SPR School of Excellence',
+    degree: 'SSC',
+  },
+];
+
+const SKILLS = [
+  'Technical Support & Troubleshooting',
+  'Multichannel Support (Voice, Chat, Email)',
+  'Customer Experience (CX)',
+  'Root-Cause & Technical Analysis',
+  'Incident Management & Case Resolution',
+  'Quality Assurance (QA) & Compliance',
+  'CRM & Ticketing Systems',
+  'Data Annotation & AI Quality Control',
+  'Process Optimization',
+  'SLA Adherence & Escalations',
+];
+
+const LANGUAGES = [
+  { name: 'English', level: 'Professional Working' },
+  { name: 'Hindi', level: 'Native or Bilingual' },
+  { name: 'Telugu', level: 'Limited Working' },
+  { name: 'Rajasthani', level: 'Native or Bilingual' },
+];
+
+const CERTIFICATIONS = [
+  'McKinsey.org Forward Program - McKinsey & Company',
+  'Foundations of Digital Marketing and E-commerce - Coursera',
+  'be10X AI Tools Workshop Certificate - House Of Edtech',
+];
+
 const PROJECTS = [
   {
-    category: 'Leadership & Strategy',
-    icon: 'fa-solid fa-rocket',
-    tag: 'Leadership & Strategy',
-    title: 'Personal Portfolio Website — GitHub & Vercel',
-    desc: 'Designed, version-controlled on GitHub, and deployed on Vercel using Next.js with a dark yellow-accented UI, custom favicon, and resume download.',
-    stack: ['Next.js', 'GitHub', 'Vercel'],
-  },
-  {
-    category: 'CX & Operations',
-    icon: 'fa-solid fa-gauge-high',
-    tag: 'CX & Operations',
-    title: 'High-Priority Escalation Playbook',
-    desc: 'Standardized triage workflows and response templates for critical enterprise escalations, reducing average resolution time by 24% across shifts.',
-    stack: ['SLA Triage', 'Root Cause', 'Playbooks'],
-  },
-  {
-    category: 'Technical Support',
-    icon: 'fa-solid fa-server',
-    tag: 'Technical Support',
-    title: 'SaaS Onboarding & API Diagnostics',
-    desc: 'Built structured troubleshooting guides for authentication, webhook delivery, and CRM integrations to empower Tier-1 and Tier-2 support engineers.',
-    stack: ['REST APIs', 'Webhooks', 'CRM'],
-  },
-  {
-    category: 'CX & Operations',
-    icon: 'fa-solid fa-chart-line',
-    tag: 'CX & Operations',
-    title: 'CSAT & QA Calibration Framework',
-    desc: 'Partnered with quality analysts to audit customer interactions, identify recurring friction points, and lift quarterly CSAT scores above 94%.',
-    stack: ['CSAT', 'QA Audits', 'Coaching'],
-  },
-  {
-    category: 'Leadership & Strategy',
-    icon: 'fa-solid fa-diagram-project',
-    tag: 'Leadership & Strategy',
-    title: 'McKinsey Forward Problem-Solving Case',
-    desc: 'Applied structured MECE problem-solving and digital collaboration frameworks to model operational bottlenecks and stakeholder alignment.',
-    stack: ['MECE', 'Strategy', 'Stakeholders'],
-  },
-  {
-    category: 'Technical Support',
-    icon: 'fa-solid fa-book-open',
-    tag: 'Technical Support',
-    title: 'Internal Knowledge Base Revamp',
-    desc: 'Consolidated 60+ fragmented support articles into searchable runbooks, cutting repeat internal escalations and speeding up new-hire ramp.',
-    stack: ['Knowledge Base', 'Runbooks', 'Enablement'],
+    title: 'Personal Portfolio Website',
+    category: 'Web Development',
+    desc: 'Designed, version-controlled on GitHub, and deployed on Vercel using Next.js with a dark yellow-accented responsive layout and downloadable resume.',
+    stack: ['Next.js', 'React', 'GitHub', 'Vercel'],
+    link: 'https://github.com/vyasvishal6/my-portfolio',
+    liveLink: 'https://vyasvishal6.vercel.app/',
   },
 ];
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('about');
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
-
-  const filteredProjects =
-    activeFilter === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeFilter);
-
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setFormState({ name: '', email: '', message: '' });
-  };
+  const [showContacts, setShowContacts] = useState(false);
 
   return (
     <>
       <Head>
-        <title>Vishal Vyas | Customer Support &amp; Technical Specialist</title>
+        <title>Vishal Vyas — Customer Support &amp; Technical Specialist</title>
         <meta
           name="description"
-          content="Portfolio of Vishal Vyas - Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni"
+          content="Portfolio of Vishal Vyas, Customer Support & Technical Specialist based in Telangana, India."
         />
-        <meta property="og:title" content="Vishal Vyas | Customer Support & Technical Specialist" />
-        <meta
-          property="og:description"
-          content="Portfolio of Vishal Vyas - Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni"
-        />
-        <meta
-          property="og:image"
-          content="https://vyasvishal6.vercel.app/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp"
-        />
-        <meta property="og:url" content="https://vyasvishal6.vercel.app/" />
-        <meta property="og:type" content="website" />
-        <link rel="icon" type="image/webp" href="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
-        <link rel="apple-touch-icon" href="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="icon"
+          type="image/webp"
+          href="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp"
         />
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
       </Head>
 
-      <div className="site-shell">
-        <header className="site-header">
-          <div className="brand" onClick={() => setActiveTab('about')} role="button" tabIndex={0}>
-            <span className="brand-badge">V</span>
-            <span className="brand-name">
-              <strong>Vishal</strong> <em>Vyas</em>
-            </span>
+      <main className="page-shell">
+        <aside className={`sidebar ${showContacts ? 'active' : ''}`}>
+          <div className="sidebar-info">
+            <figure className="avatar-box">
+              <img src="/profile.jpg" alt="Vishal Vyas" width="88" height="88" />
+            </figure>
+
+            <div className="info-content">
+              <h1 className="name">Vishal Vyas</h1>
+              <p className="title">Customer Support &amp; Technical Specialist</p>
+            </div>
+
+            <button
+              type="button"
+              className="info-more-btn"
+              onClick={() => setShowContacts((prev) => !prev)}
+            >
+              <span>{showContacts ? 'Hide Contacts' : 'Show Contacts'}</span>
+              <i className={`fa-solid fa-chevron-${showContacts ? 'up' : 'down'}`} />
+            </button>
           </div>
-          <nav className="top-nav" aria-label="Primary Navigation">
-            {['about', 'resume', 'portfolio', 'contact'].map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                className={`nav-link ${activeTab === tab ? 'active' : ''}`}
-                onClick={() => setActiveTab(tab)}
+
+          <div className="sidebar-info-more">
+            <div className="separator" />
+
+            <ul className="contacts-list">
+              <li className="contact-item">
+                <div className="icon-box">
+                  <i className="fa-regular fa-envelope" />
+                </div>
+                <div className="contact-info">
+                  <p className="contact-title">Email</p>
+                  <a href="mailto:vyasvishal6@gmail.com" className="contact-link">
+                    vyasvishal6@gmail.com
+                  </a>
+                </div>
+              </li>
+
+              <li className="contact-item">
+                <div className="icon-box">
+                  <i className="fa-solid fa-phone" />
+                </div>
+                <div className="contact-info">
+                  <p className="contact-title">Phone</p>
+                  <a href="tel:+919885562230" className="contact-link">
+                    (+91) 98855 62230
+                  </a>
+                </div>
+              </li>
+
+              <li className="contact-item">
+                <div className="icon-box">
+                  <i className="fa-solid fa-location-dot" />
+                </div>
+                <div className="contact-info">
+                  <p className="contact-title">Location</p>
+                  <span className="contact-text">Telangana, India</span>
+                </div>
+              </li>
+            </ul>
+
+            <div className="separator" />
+
+            <div className="sidebar-actions">
+              <a
+                href="/Vishal_Vyas_Resume.pdf"
+                download="Vishal_Vyas_Resume.pdf"
+                className="btn btn-primary full-width"
               >
-                {tab.charAt(0).toUpperCase() + tab.slice(1)}
-              </button>
-            ))}
+                <i className="fa-solid fa-file-arrow-down" />
+                <span>Download Resume</span>
+              </a>
+            </div>
+
+            <ul className="social-list">
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/vyasvishal6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="LinkedIn"
+                >
+                  <i className="fa-brands fa-linkedin" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/vyasvishal6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="GitHub"
+                >
+                  <i className="fa-brands fa-github" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:vyasvishal6@gmail.com"
+                  className="social-link"
+                  aria-label="Email"
+                >
+                  <i className="fa-solid fa-envelope" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <div className="main-content">
+          <nav className="navbar" aria-label="Primary Navigation">
+            <ul className="navbar-list">
+              {[
+                { id: 'about', label: 'About' },
+                { id: 'resume', label: 'Resume' },
+                { id: 'portfolio', label: 'Portfolio' },
+                { id: 'contact', label: 'Contact' },
+              ].map((tab) => (
+                <li key={tab.id}>
+                  <button
+                    type="button"
+                    className={`navbar-link ${activeTab === tab.id ? 'active' : ''}`}
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
           </nav>
-        </header>
 
-        <main className="main-content">
           {activeTab === 'about' && (
-            <section className="page-section">
-              <div className="hero-grid">
-                <div className="hero-avatar-wrap">
-                  <div className="hero-avatar-ring">
-                    <img
-                      src="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp"
-                      alt="Vishal Vyas"
-                      className="hero-avatar"
-                    />
-                  </div>
-                </div>
-                <div className="hero-copy">
-                  <div className="role-pill">
-                    Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni
-                  </div>
-                  <h1 className="hero-title">Vishal Vyas</h1>
-                  <p className="hero-bio">
-                    Customer-obsessed Senior Associate with 5+ years of experience across Tech Mahindra,
-                    Amazon, and Sutherland. Specializing in high-impact escalation management, technical
-                    troubleshooting, SLA optimization, and cross-functional stakeholder alignment to deliver
-                    exceptional customer experiences.
-                  </p>
-                  <div className="hero-actions">
-                    <a
-                      href="/Vishal_Vyas_Resume.pdf"
-                      download="Vishal_Vyas_Resume.pdf"
-                      className="btn btn-primary"
-                    >
-                      <i className="fa-solid fa-download"></i> Download Resume
-                    </a>
-                    <button
-                      type="button"
-                      className="btn btn-outline"
-                      onClick={() => setActiveTab('contact')}
-                    >
-                      <i className="fa-solid fa-paper-plane"></i> Contact Me
-                    </button>
-                  </div>
-                </div>
+            <article className="content-card">
+              <header>
+                <h2 className="h2 article-title">About Me</h2>
+              </header>
+
+              <section className="about-text">
+                <p>
+                  Customer Support and Technical Specialist experienced in multichannel assistance,
+                  incident troubleshooting, and data annotation quality control, focused on CSAT,
+                  MTTR, quality, and SLA standards.
+                </p>
+                <p>
+                  Currently working as a Senior Associate at Tech Mahindra in Hyderabad, Telangana,
+                  India, bringing hands-on experience across customer experience (CX), root-cause
+                  analysis, CRM &amp; ticketing systems, and AI data quality control.
+                </p>
+              </section>
+
+              <div className="cta-row">
+                <a
+                  href="/Vishal_Vyas_Resume.pdf"
+                  download="Vishal_Vyas_Resume.pdf"
+                  className="btn btn-primary"
+                >
+                  <i className="fa-solid fa-file-arrow-down" />
+                  <span>Download Resume</span>
+                </a>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setActiveTab('resume')}
+                >
+                  <span>View Experience</span>
+                  <i className="fa-solid fa-arrow-right" />
+                </button>
               </div>
 
-              <div className="section-block">
-                <h2 className="section-title">What I Do</h2>
-                <div className="cards-grid">
-                  <div className="feature-card">
-                    <div className="feature-icon">
-                      <i className="fa-solid fa-headset"></i>
+              <section className="service">
+                <h3 className="h3 service-title">Core Focus Areas</h3>
+                <ul className="service-list">
+                  <li className="service-item">
+                    <div className="service-icon-box">
+                      <i className="fa-solid fa-headset" />
                     </div>
-                    <div>
-                      <h3>Escalation &amp; CX Management</h3>
-                      <p>
-                        Resolving complex, high-priority customer escalations with empathy, speed, and
-                        strict adherence to enterprise SLAs.
+                    <div className="service-content-box">
+                      <h4 className="h4 service-item-title">Multichannel Support</h4>
+                      <p className="service-item-text">
+                        Delivering clear, empathetic support across voice, chat, and email while
+                        maintaining high CSAT and SLA adherence.
                       </p>
                     </div>
-                  </div>
-                  <div className="feature-card">
-                    <div className="feature-icon">
-                      <i className="fa-solid fa-laptop-code"></i>
+                  </li>
+
+                  <li className="service-item">
+                    <div className="service-icon-box">
+                      <i className="fa-solid fa-screwdriver-wrench" />
                     </div>
-                    <div>
-                      <h3>Technical Troubleshooting</h3>
-                      <p>
-                        Diagnosing SaaS, CRM, and cloud workflow issues through structured root-cause
-                        analysis and clear technical documentation.
+                    <div className="service-content-box">
+                      <h4 className="h4 service-item-title">Incident Troubleshooting</h4>
+                      <p className="service-item-text">
+                        Performing root-cause and technical analysis to resolve cases efficiently
+                        and reduce mean time to resolution (MTTR).
                       </p>
                     </div>
-                  </div>
-                  <div className="feature-card">
-                    <div className="feature-icon">
-                      <i className="fa-solid fa-chart-pie"></i>
+                  </li>
+
+                  <li className="service-item">
+                    <div className="service-icon-box">
+                      <i className="fa-solid fa-clipboard-check" />
                     </div>
-                    <div>
-                      <h3>Process &amp; CSAT Optimization</h3>
-                      <p>
-                        Identifying recurring customer friction points and refining operational playbooks to
-                        elevate CSAT and first-contact resolution.
+                    <div className="service-content-box">
+                      <h4 className="h4 service-item-title">Data Annotation &amp; QA</h4>
+                      <p className="service-item-text">
+                        Ensuring data annotation accuracy, AI quality control, and compliance with
+                        established quality assurance standards.
                       </p>
                     </div>
-                  </div>
-                  <div className="feature-card">
-                    <div className="feature-icon">
-                      <i className="fa-solid fa-users-gear"></i>
+                  </li>
+
+                  <li className="service-item">
+                    <div className="service-icon-box">
+                      <i className="fa-solid fa-diagram-project" />
                     </div>
-                    <div>
-                      <h3>Stakeholder Alignment</h3>
-                      <p>
-                        Bridging customer feedback with engineering, product, and operations teams to drive
-                        lasting product and service improvements.
+                    <div className="service-content-box">
+                      <h4 className="h4 service-item-title">Escalations &amp; Process</h4>
+                      <p className="service-item-text">
+                        Managing CRM &amp; ticketing workflows, structured escalations, and
+                        continuous process optimization.
                       </p>
                     </div>
-                  </div>
-                </div>
-              </div>
-            </section>
+                  </li>
+                </ul>
+              </section>
+            </article>
           )}
 
           {activeTab === 'resume' && (
-            <section className="page-section">
-              <div className="page-banner">
-                <h1>Resume</h1>
-                <div className="subtitle">5+ Years of Experience in CX &amp; Technical Operations</div>
-              </div>
+            <article className="content-card">
+              <header className="resume-header">
+                <h2 className="h2 article-title">Resume</h2>
+                <a
+                  href="/Vishal_Vyas_Resume.pdf"
+                  download="Vishal_Vyas_Resume.pdf"
+                  className="btn btn-primary"
+                >
+                  <i className="fa-solid fa-file-arrow-down" />
+                  <span>Download Resume</span>
+                </a>
+              </header>
 
-              <div className="resume-grid">
-                <div>
-                  <h2 className="section-title">Experience</h2>
-                  <div className="timeline">
-                    <div className="timeline-item">
-                      <span className="timeline-badge">Jan 2024 – Present</span>
-                      <h3>Senior Associate</h3>
-                      <div className="timeline-org">Tech Mahindra · Hyderabad, India</div>
-                      <p>
-                        Lead high-priority customer escalations, mentor team associates on SLA compliance,
-                        and collaborate with engineering stakeholders to resolve complex technical tickets.
-                      </p>
-                    </div>
-                    <div className="timeline-item">
-                      <span className="timeline-badge">Jun 2022 – Dec 2023</span>
-                      <h3>Customer Service &amp; Technical Support Associate</h3>
-                      <div className="timeline-org">Amazon · Hyderabad, India</div>
-                      <p>
-                        Delivered customer-obsessed support across high-volume queues, consistently
-                        exceeding CSAT and quality benchmarks while identifying root causes for repeat contacts.
-                      </p>
-                    </div>
-                    <div className="timeline-item">
-                      <span className="timeline-badge">Aug 2020 – May 2022</span>
-                      <h3>Technical Support Specialist</h3>
-                      <div className="timeline-org">Sutherland Global Services · Hyderabad, India</div>
-                      <p>
-                        Provided end-to-end technical troubleshooting for enterprise software users and
-                        maintained comprehensive CRM ticket documentation.
-                      </p>
-                    </div>
+              <section className="timeline">
+                <div className="title-wrapper">
+                  <div className="icon-box">
+                    <i className="fa-solid fa-briefcase" />
                   </div>
+                  <h3 className="h3">Experience</h3>
                 </div>
 
-                <div>
-                  <h2 className="section-title">Education</h2>
-                  <div className="timeline">
-                    <div className="timeline-item">
-                      <span className="timeline-badge">2017 – 2020</span>
-                      <h3>B.Com (Computer Applications)</h3>
-                      <div className="timeline-org">Osmania University · Hyderabad</div>
-                      <p>
-                        Graduated with strong foundations in business operations, accounting systems, and
-                        applied computing.
-                      </p>
-                    </div>
-                    <div className="timeline-item">
-                      <span className="timeline-badge">2015 – 2017</span>
-                      <h3>Intermediate (CEC)</h3>
-                      <div className="timeline-org">Sri Chaitanya Junior College · Hyderabad</div>
-                      <p>Completed higher secondary education with focus on commerce and economics.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                <ol className="timeline-list">
+                  {EXPERIENCE.map((item) => (
+                    <li key={`${item.company}-${item.period}`} className="timeline-item">
+                      <h4 className="h4 timeline-item-title">
+                        {item.role} — {item.company}
+                      </h4>
+                      <span className="timeline-meta">
+                        {item.period} | {item.location}
+                      </span>
+                      <ul className="timeline-points">
+                        {item.points.map((pt, idx) => (
+                          <li key={idx}>{pt}</li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ol>
+              </section>
 
-              <div className="resume-grid" style={{ marginTop: '2.5rem' }}>
-                <div>
-                  <h2 className="section-title">Core Skills</h2>
-                  <div className="skills-list">
-                    {[
-                      ['Escalation & SLA Management', 95],
-                      ['Technical Troubleshooting & Root Cause', 92],
-                      ['CRM & Ticketing Systems', 90],
-                      ['Process Optimization & QA', 88],
-                      ['Cross-Functional Communication', 94],
-                    ].map(([label, pct]) => (
-                      <div key={label} className="skill-item">
-                        <div className="skill-head">
-                          <span>{label}</span>
-                          <span>{pct}%</span>
-                        </div>
-                        <div className="skill-bar">
-                          <div className="skill-fill" style={{ width: `${pct}%` }} />
-                        </div>
-                      </div>
-                    ))}
+              <section className="timeline">
+                <div className="title-wrapper">
+                  <div className="icon-box">
+                    <i className="fa-solid fa-graduation-cap" />
                   </div>
+                  <h3 className="h3">Education</h3>
                 </div>
 
-                <div>
-                  <h2 className="section-title">Certifications</h2>
-                  <div className="cert-grid">
-                    <div className="cert-card">
-                      <i className="fa-solid fa-award"></i>
-                      <div>
-                        <h4>McKinsey.org Forward Program</h4>
-                        <p>Leadership, adaptability &amp; structured problem solving</p>
-                      </div>
-                    </div>
-                    <div className="cert-card">
-                      <i className="fa-solid fa-certificate"></i>
-                      <div>
-                        <h4>Lean Six Sigma White Belt</h4>
-                        <p>Process improvement &amp; operational excellence</p>
-                      </div>
-                    </div>
-                    <div className="cert-card">
-                      <i className="fa-solid fa-cloud"></i>
-                      <div>
-                        <h4>AWS Cloud Practitioner Essentials</h4>
-                        <p>Cloud architecture &amp; core AWS services</p>
-                      </div>
-                    </div>
-                    <div className="cert-card">
-                      <i className="fa-solid fa-shield-halved"></i>
-                      <div>
-                        <h4>Google IT Support Fundamentals</h4>
-                        <p>Networking, troubleshooting &amp; system administration</p>
-                      </div>
-                    </div>
-                  </div>
+                <ol className="timeline-list">
+                  {EDUCATION.map((edu) => (
+                    <li key={edu.institution} className="timeline-item">
+                      <h4 className="h4 timeline-item-title">{edu.institution}</h4>
+                      <p className="timeline-text">{edu.degree}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <section className="resume-sub-section">
+                <h3 className="h3 section-heading">Skills</h3>
+                <div className="pill-grid">
+                  {SKILLS.map((skill) => (
+                    <span key={skill} className="accent-pill">
+                      {skill}
+                    </span>
+                  ))}
                 </div>
-              </div>
-            </section>
+              </section>
+
+              <section className="resume-sub-section">
+                <h3 className="h3 section-heading">Languages</h3>
+                <div className="two-col-grid">
+                  {LANGUAGES.map((lang) => (
+                    <div key={lang.name} className="info-card">
+                      <strong>{lang.name}</strong>
+                      <span>{lang.level}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className="resume-sub-section">
+                <h3 className="h3 section-heading">Courses &amp; Certifications</h3>
+                <ul className="cert-list">
+                  {CERTIFICATIONS.map((cert) => (
+                    <li key={cert} className="cert-item">
+                      <i className="fa-solid fa-certificate" />
+                      <span>{cert}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </article>
           )}
 
           {activeTab === 'portfolio' && (
-            <section className="page-section">
-              <div className="page-banner">
-                <h1>Portfolio</h1>
-                <div className="subtitle">Selected Projects &amp; Operational Initiatives</div>
-              </div>
+            <article className="content-card">
+              <header>
+                <h2 className="h2 article-title">Portfolio</h2>
+              </header>
 
-              <div className="filter-bar">
-                {['All', 'Leadership & Strategy', 'CX & Operations', 'Technical Support'].map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    className={`filter-btn ${activeFilter === cat ? 'active' : ''}`}
-                    onClick={() => setActiveFilter(cat)}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-
-              <div className="portfolio-grid">
-                {filteredProjects.map((project) => (
-                  <article key={project.title} className="project-card">
-                    <div className="project-top">
-                      <span className="project-icon">
-                        <i className={project.icon}></i>
-                      </span>
-                      <span className="project-tag">{project.tag}</span>
-                    </div>
-                    <h3>{project.title}</h3>
-                    <p>{project.desc}</p>
-                    <div className="project-stack">
-                      {project.stack.map((tech) => (
-                        <span key={tech} className="stack-pill">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
+              <section className="projects">
+                <ul className="project-list">
+                  {PROJECTS.map((project) => (
+                    <li key={project.title} className="project-card">
+                      <div className="project-top">
+                        <span className="project-category">{project.category}</span>
+                        <h3 className="h3 project-title">{project.title}</h3>
+                        <p className="project-desc">{project.desc}</p>
+                      </div>
+                      <div className="pill-grid">
+                        {project.stack.map((tech) => (
+                          <span key={tech} className="stack-pill">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="project-links">
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-secondary"
+                        >
+                          <i className="fa-brands fa-github" />
+                          <span>Source Code</span>
+                        </a>
+                        <a
+                          href={project.liveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-primary"
+                        >
+                          <i className="fa-solid fa-arrow-up-right-from-square" />
+                          <span>Live Site</span>
+                        </a>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </article>
           )}
 
           {activeTab === 'contact' && (
-            <section className="page-section">
-              <div className="page-banner">
-                <h1>Contact</h1>
-                <div className="subtitle">Get In Touch</div>
-              </div>
+            <article className="content-card">
+              <header>
+                <h2 className="h2 article-title">Contact</h2>
+              </header>
 
-              <div className="contact-grid">
-                <div className="contact-card">
-                  <i className="fa-solid fa-location-dot"></i>
-                  <h3>Hyderabad</h3>
-                  <p>Telangana, India</p>
+              <section className="contact-cards">
+                <div className="info-card">
+                  <strong>Email</strong>
+                  <a href="mailto:vyasvishal6@gmail.com">vyasvishal6@gmail.com</a>
                 </div>
-                <a href="tel:+919885562230" className="contact-card">
-                  <i className="fa-solid fa-phone"></i>
-                  <h3>(+91) 98855 62230</h3>
-                  <p>Call or WhatsApp</p>
-                </a>
-                <a href="mailto:vyasvishal6@gmail.com" className="contact-card">
-                  <i className="fa-solid fa-envelope"></i>
-                  <h3>vyasvishal6@gmail.com</h3>
-                  <p>Mail me anytime</p>
-                </a>
-              </div>
-
-              <form className="contact-form" onSubmit={handleFormSubmit}>
-                <h2 className="section-title">Send a Message</h2>
-                <div className="form-row">
-                  <input
-                    type="text"
-                    placeholder="Full Name"
-                    required
-                    value={formState.name}
-                    onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  />
-                  <input
-                    type="email"
-                    placeholder="Email Address"
-                    required
-                    value={formState.email}
-                    onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  />
+                <div className="info-card">
+                  <strong>Phone</strong>
+                  <a href="tel:+919885562230">(+91) 98855 62230</a>
                 </div>
-                <textarea
-                  placeholder="Your Message..."
-                  required
-                  value={formState.message}
-                  onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                />
-                <button type="submit" className="btn btn-primary">
-                  <i className="fa-solid fa-paper-plane"></i> Send Message
-                </button>
-                {submitted && (
-                  <p className="form-success">
-                    Thank you for reaching out! Your message has been noted.
-                  </p>
-                )}
-              </form>
-            </section>
+                <div className="info-card">
+                  <strong>Location</strong>
+                  <span>Telangana, India</span>
+                </div>
+                <div className="info-card">
+                  <strong>LinkedIn</strong>
+                  <a
+                    href="https://www.linkedin.com/in/vyasvishal6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    linkedin.com/in/vyasvishal6
+                  </a>
+                </div>
+                <div className="info-card">
+                  <strong>GitHub</strong>
+                  <a
+                    href="https://github.com/vyasvishal6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    github.com/vyasvishal6
+                  </a>
+                </div>
+              </section>
+            </article>
           )}
-        </main>
-
-        <footer className="site-footer">
-          <div className="social-links">
-            <a href="https://www.linkedin.com/in/vyasvishal6" target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-            <a href="mailto:vyasvishal6@gmail.com">Email</a>
-            <a href="tel:+919885562230">Phone</a>
-          </div>
-          <div>&copy; 2026 All Rights Reserved Vishal Vyas.</div>
-        </footer>
-      </div>
+        </div>
+      </main>
 
       <style jsx global>{`
         :root {
-          --bg-main: #111111;
-          --bg-surface: #18181b;
-          --bg-card: #222226;
-          --bg-card-hover: #2a2a2f;
-          --border-subtle: #333338;
-          --accent-yellow: #f5c518;
-          --accent-yellow-soft: rgba(245, 197, 24, 0.14);
-          --text-primary: #ffffff;
-          --text-secondary: #b8b8c0;
-          --text-muted: #80808a;
+          --bg-dark: #121212;
+          --surface: #1e1e1f;
+          --surface-2: #2b2b2c;
+          --border: #383838;
+          --text: #fafafa;
+          --text-muted: #d6d6d6;
+          --accent: #ffdb70;
+          --accent-2: #ffbc5e;
         }
 
         * {
@@ -483,13 +572,11 @@ export default function Home() {
           padding: 0;
         }
 
-        html,
         body {
-          background-color: var(--bg-main);
-          color: var(--text-primary);
-          font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+          background: var(--bg-dark);
+          color: var(--text);
+          font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
           line-height: 1.6;
-          -webkit-font-smoothing: antialiased;
         }
 
         a {
@@ -497,166 +584,235 @@ export default function Home() {
           text-decoration: none;
         }
 
-        .site-shell {
-          min-height: 100vh;
+        ul,
+        ol {
+          list-style: none;
+        }
+
+        .page-shell {
+          max-width: 1200px;
+          margin: 40px auto;
+          padding: 0 20px;
+          display: grid;
+          grid-template-columns: 300px 1fr;
+          gap: 24px;
+          align-items: start;
+        }
+
+        .sidebar,
+        .content-card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 20px;
+          padding: 28px;
+          box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+        }
+
+        .sidebar {
+          position: sticky;
+          top: 24px;
+        }
+
+        .sidebar-info {
           display: flex;
           flex-direction: column;
-          background: radial-gradient(circle at top right, rgba(245, 197, 24, 0.06), transparent 35%),
-            var(--bg-main);
+          align-items: center;
+          text-align: center;
+          gap: 14px;
         }
 
-        .site-header {
-          max-width: 1120px;
+        .avatar-box {
+          width: 112px;
+          height: 112px;
+          border-radius: 24px;
+          overflow: hidden;
+          background: var(--surface-2);
+          border: 2px solid var(--border);
+        }
+
+        .avatar-box img {
           width: 100%;
-          margin: 0 auto;
-          padding: 1.5rem 1.5rem;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          border-bottom: 1px solid var(--border-subtle);
+          height: 100%;
+          object-fit: cover;
         }
 
-        .brand {
-          display: flex;
+        .name {
+          font-size: 1.45rem;
+          font-weight: 600;
+        }
+
+        .title {
+          display: inline-block;
+          margin-top: 6px;
+          padding: 5px 12px;
+          border-radius: 8px;
+          background: var(--surface-2);
+          color: var(--accent);
+          font-size: 0.78rem;
+          font-weight: 500;
+        }
+
+        .info-more-btn {
+          display: none;
           align-items: center;
-          gap: 0.75rem;
+          gap: 8px;
+          background: var(--surface-2);
+          color: var(--accent);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 6px 12px;
           cursor: pointer;
+          font-size: 0.8rem;
         }
 
-        .brand-badge {
-          width: 38px;
-          height: 38px;
-          border-radius: 50%;
-          background: var(--accent-yellow);
-          color: #111111;
-          font-weight: 700;
-          font-size: 1.15rem;
-          display: inline-flex;
+        .separator {
+          height: 1px;
+          background: var(--border);
+          margin: 20px 0;
+        }
+
+        .contacts-list {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .contact-item {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+
+        .icon-box {
+          width: 40px;
+          height: 40px;
+          min-width: 40px;
+          border-radius: 12px;
+          background: var(--surface-2);
+          border: 1px solid var(--border);
+          display: flex;
           align-items: center;
           justify-content: center;
+          color: var(--accent);
         }
 
-        .brand-name {
-          font-size: 1.15rem;
-          letter-spacing: 0.01em;
+        .contact-title {
+          font-size: 0.72rem;
+          text-transform: uppercase;
+          color: #9f9f9f;
         }
 
-        .brand-name em {
-          font-style: normal;
-          color: var(--accent-yellow);
+        .contact-link,
+        .contact-text {
+          font-size: 0.85rem;
+          color: var(--text);
+          word-break: break-word;
         }
 
-        .top-nav {
+        .contact-link:hover {
+          color: var(--accent);
+        }
+
+        .sidebar-actions {
+          margin-bottom: 18px;
+        }
+
+        .social-list {
+          display: flex;
+          justify-content: center;
+          gap: 14px;
+        }
+
+        .social-link {
+          width: 36px;
+          height: 36px;
+          border-radius: 10px;
+          background: var(--surface-2);
+          border: 1px solid var(--border);
           display: flex;
           align-items: center;
-          gap: 1.5rem;
-        }
-
-        .nav-link {
-          background: none;
-          border: none;
-          color: var(--text-secondary);
-          font-family: inherit;
-          font-size: 0.95rem;
-          font-weight: 500;
-          cursor: pointer;
-          padding: 0.35rem 0;
-          border-bottom: 2px solid transparent;
+          justify-content: center;
+          color: var(--text-muted);
           transition: color 0.2s, border-color 0.2s;
         }
 
-        .nav-link:hover,
-        .nav-link.active {
-          color: var(--accent-yellow);
-          border-bottom-color: var(--accent-yellow);
+        .social-link:hover {
+          color: var(--accent);
+          border-color: var(--accent);
         }
 
         .main-content {
-          flex: 1;
-          max-width: 1120px;
-          width: 100%;
-          margin: 0 auto;
-          padding: 2.75rem 1.5rem 3.5rem;
+          position: relative;
         }
 
-        .hero-grid {
-          display: grid;
-          grid-template-columns: 260px 1fr;
-          gap: 2.75rem;
-          align-items: center;
-          background: var(--bg-surface);
-          border: 1px solid var(--border-subtle);
-          border-radius: 18px;
-          padding: 2.5rem;
-          margin-bottom: 3rem;
+        .navbar {
+          background: rgba(43, 43, 44, 0.85);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 8px 16px;
+          margin-bottom: 18px;
         }
 
-        .hero-avatar-wrap {
-          display: flex;
-          justify-content: center;
-        }
-
-        .hero-avatar-ring {
-          width: 220px;
-          height: 220px;
-          border-radius: 50%;
-          padding: 6px;
-          background: linear-gradient(135deg, var(--accent-yellow), #333338);
-          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        }
-
-        .hero-avatar {
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          object-fit: cover;
-          display: block;
-          background: #18181b;
-        }
-
-        .role-pill {
-          display: inline-block;
-          color: var(--accent-yellow);
-          background: var(--accent-yellow-soft);
-          border: 1px solid rgba(245, 197, 24, 0.3);
-          padding: 0.35rem 0.85rem;
-          border-radius: 999px;
-          font-size: 0.84rem;
-          font-weight: 500;
-          margin-bottom: 0.9rem;
-        }
-
-        .hero-title {
-          font-size: 2.6rem;
-          font-weight: 700;
-          line-height: 1.15;
-          margin-bottom: 0.9rem;
-        }
-
-        .hero-bio {
-          color: var(--text-secondary);
-          font-size: 0.98rem;
-          margin-bottom: 1.6rem;
-          max-width: 650px;
-        }
-
-        .hero-actions {
+        .navbar-list {
           display: flex;
           flex-wrap: wrap;
-          gap: 1rem;
+          gap: 10px;
+        }
+
+        .navbar-link {
+          background: transparent;
+          border: none;
+          color: var(--text-muted);
+          font-family: inherit;
+          font-size: 0.92rem;
+          font-weight: 500;
+          padding: 8px 14px;
+          border-radius: 10px;
+          cursor: pointer;
+          transition: color 0.2s, background 0.2s;
+        }
+
+        .navbar-link:hover,
+        .navbar-link.active {
+          color: var(--accent);
+          background: var(--surface-2);
+        }
+
+        .article-title {
+          font-size: 1.75rem;
+          font-weight: 600;
+          margin-bottom: 20px;
+          padding-bottom: 12px;
+          border-bottom: 3px solid var(--accent);
+          display: inline-block;
+        }
+
+        .about-text p {
+          color: var(--text-muted);
+          margin-bottom: 14px;
+          font-size: 0.95rem;
+        }
+
+        .cta-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin: 22px 0 30px;
         }
 
         .btn {
           display: inline-flex;
           align-items: center;
-          gap: 0.55rem;
-          padding: 0.72rem 1.45rem;
-          border-radius: 999px;
+          justify-content: center;
+          gap: 8px;
+          padding: 10px 18px;
+          border-radius: 12px;
           font-family: inherit;
-          font-size: 0.92rem;
-          font-weight: 600;
+          font-size: 0.88rem;
+          font-weight: 500;
           cursor: pointer;
-          transition: transform 0.15s, background-color 0.2s, border-color 0.2s;
+          border: 1px solid transparent;
+          transition: transform 0.15s, opacity 0.15s;
         }
 
         .btn:hover {
@@ -664,446 +820,270 @@ export default function Home() {
         }
 
         .btn-primary {
-          background: var(--accent-yellow);
-          color: #111111;
-          border: 2px solid var(--accent-yellow);
-        }
-
-        .btn-primary:hover {
-          background: #ffd43b;
-          border-color: #ffd43b;
-        }
-
-        .btn-outline {
-          background: transparent;
-          color: var(--text-primary);
-          border: 2px solid var(--border-subtle);
-        }
-
-        .btn-outline:hover {
-          border-color: var(--accent-yellow);
-          color: var(--accent-yellow);
-        }
-
-        .section-title {
-          font-size: 1.45rem;
+          background: linear-gradient(135deg, var(--accent), var(--accent-2));
+          color: #121212;
           font-weight: 600;
-          margin-bottom: 1.4rem;
-          position: relative;
-          display: inline-block;
-          padding-bottom: 0.4rem;
         }
 
-        .section-title::after {
-          content: '';
-          position: absolute;
-          left: 0;
-          bottom: 0;
-          width: 44px;
-          height: 3px;
-          background: var(--accent-yellow);
-          border-radius: 2px;
+        .btn-secondary {
+          background: var(--surface-2);
+          border-color: var(--border);
+          color: var(--accent);
         }
 
-        .cards-grid {
+        .full-width {
+          width: 100%;
+        }
+
+        .service-title,
+        .section-heading {
+          font-size: 1.25rem;
+          font-weight: 600;
+          margin-bottom: 16px;
+        }
+
+        .service-list {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1.35rem;
+          gap: 16px;
         }
 
-        .feature-card {
-          background: var(--bg-surface);
-          border: 1px solid var(--border-subtle);
-          border-radius: 14px;
-          padding: 1.5rem;
+        .service-item {
           display: flex;
-          gap: 1.15rem;
-          transition: border-color 0.2s, background-color 0.2s;
-        }
-
-        .feature-card:hover {
-          border-color: var(--accent-yellow);
-          background: var(--bg-card);
-        }
-
-        .feature-icon {
-          font-size: 1.55rem;
-          color: var(--accent-yellow);
-          flex-shrink: 0;
-          margin-top: 0.15rem;
-        }
-
-        .feature-card h3 {
-          font-size: 1.05rem;
-          margin-bottom: 0.35rem;
-        }
-
-        .feature-card p {
-          font-size: 0.9rem;
-          color: var(--text-secondary);
-        }
-
-        .page-banner {
-          background: var(--bg-surface);
-          border: 1px solid var(--border-subtle);
+          gap: 14px;
+          background: var(--surface-2);
+          border: 1px solid var(--border);
           border-radius: 14px;
-          padding: 1.75rem 2rem;
-          margin-bottom: 2.25rem;
+          padding: 18px;
+        }
+
+        .service-icon-box {
+          font-size: 1.35rem;
+          color: var(--accent);
+          padding-top: 2px;
+        }
+
+        .service-item-title {
+          font-size: 1rem;
+          font-weight: 600;
+          margin-bottom: 6px;
+        }
+
+        .service-item-text {
+          font-size: 0.86rem;
+          color: var(--text-muted);
+        }
+
+        .resume-header {
           display: flex;
-          align-items: center;
           justify-content: space-between;
+          align-items: center;
           flex-wrap: wrap;
-          gap: 0.75rem;
-        }
-
-        .page-banner h1 {
-          font-size: 2rem;
-        }
-
-        .subtitle {
-          color: var(--accent-yellow);
-          font-size: 0.95rem;
-          font-weight: 500;
-        }
-
-        .resume-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 2rem;
+          gap: 12px;
+          margin-bottom: 12px;
         }
 
         .timeline {
-          border-left: 2px solid var(--border-subtle);
-          padding-left: 1.35rem;
+          margin-bottom: 30px;
+        }
+
+        .title-wrapper {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 18px;
+        }
+
+        .timeline-list {
+          border-left: 2px solid var(--border);
+          margin-left: 19px;
+          padding-left: 22px;
           display: flex;
           flex-direction: column;
-          gap: 1.5rem;
+          gap: 20px;
         }
 
         .timeline-item {
           position: relative;
-          background: var(--bg-surface);
-          border: 1px solid var(--border-subtle);
-          border-radius: 12px;
-          padding: 1.25rem;
         }
 
         .timeline-item::before {
           content: '';
           position: absolute;
-          left: -1.78rem;
-          top: 1.35rem;
-          width: 11px;
-          height: 11px;
+          left: -29px;
+          top: 6px;
+          width: 12px;
+          height: 12px;
           border-radius: 50%;
-          background: var(--accent-yellow);
+          background: var(--accent);
+          box-shadow: 0 0 0 4px var(--surface-2);
         }
 
-        .timeline-badge {
-          display: inline-block;
-          font-size: 0.78rem;
+        .timeline-item-title {
+          font-size: 1rem;
           font-weight: 600;
-          color: var(--accent-yellow);
-          border: 1px solid rgba(245, 197, 24, 0.35);
-          padding: 0.15rem 0.6rem;
-          border-radius: 999px;
-          margin-bottom: 0.5rem;
         }
 
-        .timeline-item h3 {
-          font-size: 1.05rem;
-        }
-
-        .timeline-org {
-          font-size: 0.85rem;
-          color: var(--text-muted);
-          margin-bottom: 0.45rem;
-        }
-
-        .timeline-item p {
-          font-size: 0.9rem;
-          color: var(--text-secondary);
-        }
-
-        .skills-list {
-          display: flex;
-          flex-direction: column;
-          gap: 1rem;
-        }
-
-        .skill-head {
-          display: flex;
-          justify-content: space-between;
-          font-size: 0.9rem;
-          margin-bottom: 0.35rem;
-        }
-
-        .skill-bar {
-          height: 8px;
-          background: var(--bg-card);
-          border-radius: 999px;
-          overflow: hidden;
-        }
-
-        .skill-fill {
-          height: 100%;
-          background: var(--accent-yellow);
-          border-radius: 999px;
-        }
-
-        .cert-grid {
-          display: flex;
-          flex-direction: column;
-          gap: 0.9rem;
-        }
-
-        .cert-card {
-          display: flex;
-          align-items: flex-start;
-          gap: 0.9rem;
-          background: var(--bg-surface);
-          border: 1px solid var(--border-subtle);
-          border-radius: 12px;
-          padding: 1rem 1.15rem;
-        }
-
-        .cert-card i {
-          color: var(--accent-yellow);
-          font-size: 1.2rem;
-          margin-top: 0.2rem;
-        }
-
-        .cert-card h4 {
-          font-size: 0.96rem;
-        }
-
-        .cert-card p {
+        .timeline-meta {
+          display: inline-block;
+          color: var(--accent);
           font-size: 0.84rem;
-          color: var(--text-secondary);
+          margin: 4px 0 8px;
         }
 
-        .filter-bar {
+        .timeline-text {
+          color: var(--text-muted);
+          font-size: 0.9rem;
+        }
+
+        .timeline-points {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          color: var(--text-muted);
+          font-size: 0.88rem;
+          padding-left: 16px;
+          list-style: disc;
+        }
+
+        .resume-sub-section {
+          margin-top: 26px;
+        }
+
+        .pill-grid {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.7rem;
-          margin-bottom: 1.75rem;
+          gap: 10px;
         }
 
-        .filter-btn {
-          background: var(--bg-surface);
-          color: var(--text-secondary);
-          border: 1px solid var(--border-subtle);
-          padding: 0.45rem 1rem;
-          border-radius: 999px;
-          font-family: inherit;
-          font-size: 0.86rem;
-          cursor: pointer;
-          transition: all 0.2s;
+        .accent-pill,
+        .stack-pill {
+          background: var(--surface-2);
+          border: 1px solid var(--border);
+          color: var(--text);
+          padding: 7px 13px;
+          border-radius: 10px;
+          font-size: 0.84rem;
         }
 
-        .filter-btn.active,
-        .filter-btn:hover {
-          background: var(--accent-yellow);
-          color: #111111;
-          border-color: var(--accent-yellow);
-          font-weight: 600;
+        .accent-pill:hover {
+          border-color: var(--accent);
+          color: var(--accent);
         }
 
-        .portfolio-grid {
+        .two-col-grid,
+        .contact-cards {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 1.35rem;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+        }
+
+        .info-card {
+          background: var(--surface-2);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 14px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          font-size: 0.88rem;
+        }
+
+        .info-card strong {
+          color: var(--accent);
+          font-size: 0.82rem;
+          text-transform: uppercase;
+        }
+
+        .info-card a:hover {
+          color: var(--accent);
+        }
+
+        .cert-list {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .cert-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          background: var(--surface-2);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 12px 16px;
+          font-size: 0.9rem;
+        }
+
+        .cert-item i {
+          color: var(--accent);
+        }
+
+        .project-list {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
         }
 
         .project-card {
-          background: var(--bg-surface);
-          border: 1px solid var(--border-subtle);
-          border-radius: 14px;
-          padding: 1.45rem;
+          background: var(--surface-2);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 22px;
           display: flex;
           flex-direction: column;
-          gap: 0.75rem;
-          transition: border-color 0.2s, transform 0.2s;
+          gap: 16px;
         }
 
-        .project-card:hover {
-          border-color: var(--accent-yellow);
-          transform: translateY(-2px);
+        .project-category {
+          color: var(--accent);
+          font-size: 0.78rem;
+          font-weight: 600;
+          text-transform: uppercase;
         }
 
-        .project-top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
+        .project-title {
+          font-size: 1.2rem;
+          margin: 4px 0 8px;
         }
 
-        .project-icon {
-          width: 38px;
-          height: 38px;
-          border-radius: 10px;
-          background: var(--accent-yellow-soft);
-          color: var(--accent-yellow);
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .project-tag {
-          font-size: 0.75rem;
+        .project-desc {
           color: var(--text-muted);
-        }
-
-        .project-card h3 {
-          font-size: 1.02rem;
-        }
-
-        .project-card p {
-          font-size: 0.88rem;
-          color: var(--text-secondary);
-          flex: 1;
-        }
-
-        .project-stack {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.45rem;
-        }
-
-        .stack-pill {
-          font-size: 0.74rem;
-          background: var(--bg-card);
-          border: 1px solid var(--border-subtle);
-          color: var(--accent-yellow);
-          padding: 0.2rem 0.6rem;
-          border-radius: 999px;
-        }
-
-        .contact-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 1.25rem;
-          margin-bottom: 2.25rem;
-        }
-
-        .contact-card {
-          background: var(--bg-surface);
-          border: 1px solid var(--border-subtle);
-          border-radius: 14px;
-          padding: 1.5rem;
-          text-align: center;
-          transition: border-color 0.2s;
-        }
-
-        .contact-card:hover {
-          border-color: var(--accent-yellow);
-        }
-
-        .contact-card i {
-          font-size: 1.5rem;
-          color: var(--accent-yellow);
-          margin-bottom: 0.65rem;
-        }
-
-        .contact-card h3 {
-          font-size: 1rem;
-          margin-bottom: 0.2rem;
-          word-break: break-word;
-        }
-
-        .contact-card p {
-          font-size: 0.85rem;
-          color: var(--text-secondary);
-        }
-
-        .contact-form {
-          background: var(--bg-surface);
-          border: 1px solid var(--border-subtle);
-          border-radius: 14px;
-          padding: 1.75rem;
-        }
-
-        .form-row {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1rem;
-          margin-bottom: 1rem;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-          width: 100%;
-          background: var(--bg-main);
-          border: 1px solid var(--border-subtle);
-          color: var(--text-primary);
-          border-radius: 10px;
-          padding: 0.8rem 1rem;
-          font-family: inherit;
-          font-size: 0.92rem;
-        }
-
-        .contact-form textarea {
-          min-height: 130px;
-          margin-bottom: 1.1rem;
-          resize: vertical;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-          outline: none;
-          border-color: var(--accent-yellow);
-        }
-
-        .form-success {
-          margin-top: 0.9rem;
-          color: var(--accent-yellow);
           font-size: 0.9rem;
         }
 
-        .site-footer {
-          max-width: 1120px;
-          width: 100%;
-          margin: 0 auto;
-          padding: 1.5rem;
-          border-top: 1px solid var(--border-subtle);
+        .project-links {
           display: flex;
-          align-items: center;
-          justify-content: space-between;
           flex-wrap: wrap;
-          gap: 1rem;
-          font-size: 0.85rem;
-          color: var(--text-muted);
+          gap: 12px;
         }
 
-        .social-links {
-          display: flex;
-          gap: 1.25rem;
-        }
-
-        .social-links a:hover {
-          color: var(--accent-yellow);
-        }
-
-        @media (max-width: 860px) {
-          .hero-grid,
-          .cards-grid,
-          .resume-grid,
-          .portfolio-grid,
-          .contact-grid,
-          .form-row {
+        @media (max-width: 900px) {
+          .page-shell {
             grid-template-columns: 1fr;
           }
 
-          .hero-grid {
-            text-align: center;
+          .sidebar {
+            position: static;
           }
 
-          .hero-actions {
-            justify-content: center;
+          .info-more-btn {
+            display: inline-flex;
           }
 
-          .site-header {
-            flex-direction: column;
-            gap: 1rem;
+          .sidebar-info-more {
+            display: none;
+          }
+
+          .sidebar.active .sidebar-info-more {
+            display: block;
+          }
+
+          .service-list,
+          .two-col-grid,
+          .contact-cards {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>
