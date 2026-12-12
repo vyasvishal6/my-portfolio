@@ -761,7 +761,7 @@ export default function Home() {
           width: 100%;
           height: 100%;
           border-radius: 50%;
-          object-fit: cover;
+          object-fit: cover; object-position: center 15%;
           display: block;
         }
         .hero-text {
