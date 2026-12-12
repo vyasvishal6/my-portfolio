@@ -273,7 +273,7 @@ export default function Home() {
               onClick={() => handleNavClick('About')}
               aria-label="Go to About section"
             >
-              <span className="brand-badge">V</span>
+              <img src="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" alt="Vishal Vyas" className="brand-badge" style={{ objectFit: 'cover' }} />
               <span className="brand-name">
                 <strong>Vishal</strong> <span>Vyas</span>
               </span>
