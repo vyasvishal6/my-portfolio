@@ -8,12 +8,12 @@ export default function Home() {
         <title>Vishal Vyas | Customer Support &amp; Technical Specialist</title>
         <meta
           name="description"
-          content="Portfolio of Vishal Vyas - Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni."
+          content="Portfolio of Vishal Vyas – Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni."
         />
         <meta property="og:title" content="Vishal Vyas | Customer Support & Technical Specialist" />
         <meta
           property="og:description"
-          content="Portfolio of Vishal Vyas - Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni."
+          content="Portfolio of Vishal Vyas – Senior Associate at Tech Mahindra | Ex-Amazon | McKinsey Forward Alumni."
         />
         <meta property="og:image" content="https://vyasvishal6.vercel.app/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp" />
         <meta property="og:url" content="https://vyasvishal6.vercel.app/" />
@@ -43,40 +43,68 @@ export default function Home() {
         BBA graduate, currently pursuing an MBA at Masterji Degree &amp; PG College.<br />
         Always learning, problem-solving, and helping businesses grow.
       </p>
+      <hr />
+      <h2>Skills</h2>
+      <ul>
+        <li>Customer &amp; Technical Support</li>
+        <li>Microsoft Office (Excel, Word, PowerPoint)</li>
+        <li>Data Analytics (McKinsey Forward Program)</li>
+        <li>CRM &amp; Ticketing Systems</li>
+        <li>Multilingual: English, Hindi, Telugu</li>
+      </ul>
+      <hr />
       <h2>Experience</h2>
       <ul>
         <li>
-          <strong>Senior Associate</strong> – Tech Mahindra (May 2025 – Present)<br />
-          Delivering high-impact customer service and technical solutions.
+          <strong>Senior Associate – Tech Mahindra</strong> (May 2025 – Present)<br />
+          Delivering customer support and technical assistance for leading business processes.
         </li>
         <li>
-          <strong>Customer Support Specialist</strong> – Amazon (Mar 2023 – Feb 2025)<br />
-          Resolved complex issues across voice, email, and chat channels.
+          <strong>Customer Support Specialist – Amazon</strong> (Mar 2023 – Feb 2025)<br />
+          Solved complex customer inquiries across voice, email, and chat channels.
+        </li>
+        <li>
+          <strong>Process Executive – Teleperformance</strong> (Aug 2021 – Dec 2021)<br />
+          Managed international client queries and maintained high CSAT scores.
+        </li>
+        <li>
+          <strong>Customer Support Executive – Concentrix</strong> (Aug 2020 – Mar 2021)<br />
+          Provided frontline technical and order support for global users.
         </li>
       </ul>
+      <hr />
       <h2>Education</h2>
       <ul>
         <li>
-          <strong>MBA</strong> – Masterji Degree &amp; PG College (2024 – 2026)
+          <strong>MBA – Masterji Degree &amp; PG College</strong> (Pursuing)
         </li>
         <li>
-          <strong>BBA</strong> – Kakatiya University (2020 – 2023)
+          <strong>BBA – Masterji Degree &amp; PG College</strong> (2018 – 2021)
         </li>
       </ul>
-      <h2>Skills</h2>
-      <p>
-        Customer Support, Technical Support, Communication, Problem Solving, Empathy, Microsoft Office, Negotiation, Time Management, Leadership, Strategy
-      </p>
-      <h2>Certifications</h2>
+      <hr />
+      <h2>Licenses &amp; Certifications</h2>
       <ul>
-        <li>McKinsey Forward Program – McKinsey &amp; Company (Jul 2025)</li>
-        <li>Developing Effective Communication &amp; Soft Skills – TCS iON (Oct 2024)</li>
+        <li>
+          <strong>McKinsey.org Forward Program</strong> – McKinsey &amp; Company (Issued Dec 2025)
+        </li>
       </ul>
+      <hr />
+      <h2>Projects</h2>
+      <ul>
+        <li>
+          <strong>Portfolio Website:</strong> Built using Next.js and deployed on Vercel.
+        </li>
+        <li>
+          <strong>Data Analytics Case Study:</strong> Applied structured problem solving from McKinsey Forward Program.
+        </li>
+      </ul>
+      <hr />
       <h2>Contact</h2>
       <p>
-        <a href="mailto:vishalvyas692@gmail.com">vishalvyas692@gmail.com</a> |{' '}
-        <a href="https://www.linkedin.com/in/vyasvishal6/" target="_blank" rel="noopener noreferrer">LinkedIn</a> |{' '}
-        <a href="https://github.com/vyasvishal6" target="_blank" rel="noopener noreferrer">GitHub</a>
+        Email: <a href="mailto:vishalvyas1997@gmail.com">vishalvyas1997@gmail.com</a><br />
+        LinkedIn: <a href="https://linkedin.com/in/vyasvishal6" target="_blank" rel="noopener noreferrer">linkedin.com/in/vyasvishal6</a><br />
+        GitHub: <a href="https://github.com/vyasvishal6" target="_blank" rel="noopener noreferrer">github.com/vyasvishal6</a>
       </p>
     </div>
   );
