@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import { useState } from 'react';
 
 const EXPERIENCE = [
   {
@@ -57,15 +56,15 @@ const EXPERIENCE = [
 
 const EDUCATION = [
   {
-    institution: 'Masterji Degree & PG College',
-    degree: 'Bachelor of Business Administration - BBA',
+    school: 'Masterji Degree & PG College',
+    degree: 'Bachelor of Business Administration – BBA',
   },
   {
-    institution: 'SR Junior College',
+    school: 'SR Junior College',
     degree: 'Intermediate (10+2), Maths Physics Chemistry',
   },
   {
-    institution: 'SPR School of Excellence',
+    school: 'SPR School of Excellence',
     degree: 'SSC',
   },
 ];
@@ -83,6 +82,21 @@ const SKILLS = [
   'SLA Adherence & Escalations',
 ];
 
+const CERTIFICATIONS = [
+  {
+    title: 'McKinsey.org Forward Program',
+    issuer: 'McKinsey & Company',
+  },
+  {
+    title: 'Foundations of Digital Marketing and E-commerce',
+    issuer: 'Coursera',
+  },
+  {
+    title: 'be10X AI Tools Workshop Certificate',
+    issuer: 'House Of Edtech',
+  },
+];
+
 const LANGUAGES = [
   { name: 'English', level: 'Professional Working' },
   { name: 'Hindi', level: 'Native or Bilingual' },
@@ -90,34 +104,26 @@ const LANGUAGES = [
   { name: 'Rajasthani', level: 'Native or Bilingual' },
 ];
 
-const CERTIFICATIONS = [
-  'McKinsey.org Forward Program - McKinsey & Company',
-  'Foundations of Digital Marketing and E-commerce - Coursera',
-  'be10X AI Tools Workshop Certificate - House Of Edtech',
-];
-
 const PROJECTS = [
   {
     title: 'Personal Portfolio Website',
     category: 'Web Development',
-    desc: 'Designed, version-controlled on GitHub, and deployed on Vercel using Next.js with a dark yellow-accented responsive layout and downloadable resume.',
+    description:
+      'Minimal, single-column personal portfolio built with Next.js and React, hosted on GitHub and deployed via Vercel.',
     stack: ['Next.js', 'React', 'GitHub', 'Vercel'],
-    link: 'https://github.com/vyasvishal6/my-portfolio',
-    liveLink: 'https://vyasvishal6.vercel.app/',
+    repoUrl: 'https://github.com/vyasvishal6/my-portfolio',
+    liveUrl: 'https://vyasvishal6.vercel.app/',
   },
 ];
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState('about');
-  const [showContacts, setShowContacts] = useState(false);
-
   return (
     <>
       <Head>
         <title>Vishal Vyas — Customer Support &amp; Technical Specialist</title>
         <meta
           name="description"
-          content="Portfolio of Vishal Vyas, Customer Support & Technical Specialist based in Telangana, India."
+          content="Portfolio of Vishal Vyas — Customer Support & Technical Specialist based in Hyderabad, Telangana, India."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link
@@ -125,445 +131,253 @@ export default function Home() {
           type="image/webp"
           href="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp"
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
       </Head>
 
-      <main className="page-shell">
-        <aside className={`sidebar ${showContacts ? 'active' : ''}`}>
-          <div className="sidebar-info">
-            <figure className="avatar-box">
-              <img src="/profile.jpg" alt="Vishal Vyas" width="88" height="88" />
-            </figure>
+      <div className="page">
+        <header className="topbar">
+          <a href="#top" className="brand">
+            Vishal Vyas
+          </a>
+          <nav className="nav" aria-label="Primary">
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
 
-            <div className="info-content">
-              <h1 className="name">Vishal Vyas</h1>
-              <p className="title">Customer Support &amp; Technical Specialist</p>
+        <main id="top" className="container">
+          <section className="hero">
+            <div className="hero-header">
+              <img
+                src="/profile.jpg"
+                alt="Vishal Vyas"
+                className="avatar"
+                width={72}
+                height={72}
+              />
+              <div>
+                <h1 className="name">Vishal Vyas</h1>
+                <p className="role">Customer Support &amp; Technical Specialist</p>
+                <p className="location">Hyderabad, Telangana, India</p>
+              </div>
             </div>
 
-            <button
-              type="button"
-              className="info-more-btn"
-              onClick={() => setShowContacts((prev) => !prev)}
-            >
-              <span>{showContacts ? 'Hide Contacts' : 'Show Contacts'}</span>
-              <i className={`fa-solid fa-chevron-${showContacts ? 'up' : 'down'}`} />
-            </button>
-          </div>
+            <p className="bio">
+              Customer support and technical specialist experienced in multichannel
+              support across voice, chat, and email, root-cause analysis, incident
+              management, CRM workflows, and AI data quality control. Focused on
+              dependable resolution, SLA compliance, and clear communication.
+            </p>
 
-          <div className="sidebar-info-more">
-            <div className="separator" />
-
-            <ul className="contacts-list">
-              <li className="contact-item">
-                <div className="icon-box">
-                  <i className="fa-regular fa-envelope" />
-                </div>
-                <div className="contact-info">
-                  <p className="contact-title">Email</p>
-                  <a href="mailto:vyasvishal6@gmail.com" className="contact-link">
-                    vyasvishal6@gmail.com
-                  </a>
-                </div>
-              </li>
-
-              <li className="contact-item">
-                <div className="icon-box">
-                  <i className="fa-solid fa-phone" />
-                </div>
-                <div className="contact-info">
-                  <p className="contact-title">Phone</p>
-                  <a href="tel:+919885562230" className="contact-link">
-                    (+91) 98855 62230
-                  </a>
-                </div>
-              </li>
-
-              <li className="contact-item">
-                <div className="icon-box">
-                  <i className="fa-solid fa-location-dot" />
-                </div>
-                <div className="contact-info">
-                  <p className="contact-title">Location</p>
-                  <span className="contact-text">Telangana, India</span>
-                </div>
-              </li>
-            </ul>
-
-            <div className="separator" />
-
-            <div className="sidebar-actions">
+            <div className="actions">
               <a
                 href="/Vishal_Vyas_Resume.pdf"
                 download="Vishal_Vyas_Resume.pdf"
-                className="btn btn-primary full-width"
+                className="btn-primary"
               >
-                <i className="fa-solid fa-file-arrow-down" />
-                <span>Download Resume</span>
+                Download Resume
+              </a>
+              <a href="mailto:vyasvishal6@gmail.com" className="btn-secondary">
+                vyasvishal6@gmail.com
+              </a>
+              <a
+                href="https://www.linkedin.com/in/vyasvishal6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-link"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://github.com/vyasvishal6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-link"
+              >
+                GitHub ↗
               </a>
             </div>
+          </section>
 
-            <ul className="social-list">
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/vyasvishal6"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="LinkedIn"
-                >
-                  <i className="fa-brands fa-linkedin" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/vyasvishal6"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="GitHub"
-                >
-                  <i className="fa-brands fa-github" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:vyasvishal6@gmail.com"
-                  className="social-link"
-                  aria-label="Email"
-                >
-                  <i className="fa-solid fa-envelope" />
-                </a>
-              </li>
-            </ul>
-          </div>
-        </aside>
-
-        <div className="main-content">
-          <nav className="navbar" aria-label="Primary Navigation">
-            <ul className="navbar-list">
-              {[
-                { id: 'about', label: 'About' },
-                { id: 'resume', label: 'Resume' },
-                { id: 'portfolio', label: 'Portfolio' },
-                { id: 'contact', label: 'Contact' },
-              ].map((tab) => (
-                <li key={tab.id}>
-                  <button
-                    type="button"
-                    className={`navbar-link ${activeTab === tab.id ? 'active' : ''}`}
-                    onClick={() => setActiveTab(tab.id)}
-                  >
-                    {tab.label}
-                  </button>
-                </li>
+          <section id="experience" className="section">
+            <h2 className="section-title">Experience</h2>
+            <div className="list">
+              {EXPERIENCE.map((item) => (
+                <article key={`${item.company}-${item.period}`} className="item">
+                  <div className="item-head">
+                    <div>
+                      <h3 className="item-title">{item.role}</h3>
+                      <p className="item-sub">
+                        {item.company} · {item.location}
+                      </p>
+                    </div>
+                    <span className="item-meta">{item.period}</span>
+                  </div>
+                  <ul className="points">
+                    {item.points.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
+                </article>
               ))}
-            </ul>
-          </nav>
+            </div>
+          </section>
 
-          {activeTab === 'about' && (
-            <article className="content-card">
-              <header>
-                <h2 className="h2 article-title">About Me</h2>
-              </header>
-
-              <section className="about-text">
-                <p>
-                  Customer Support and Technical Specialist experienced in multichannel assistance,
-                  incident troubleshooting, and data annotation quality control, focused on CSAT,
-                  MTTR, quality, and SLA standards.
-                </p>
-                <p>
-                  Currently working as a Senior Associate at Tech Mahindra in Hyderabad, Telangana,
-                  India, bringing hands-on experience across customer experience (CX), root-cause
-                  analysis, CRM &amp; ticketing systems, and AI data quality control.
-                </p>
-              </section>
-
-              <div className="cta-row">
-                <a
-                  href="/Vishal_Vyas_Resume.pdf"
-                  download="Vishal_Vyas_Resume.pdf"
-                  className="btn btn-primary"
-                >
-                  <i className="fa-solid fa-file-arrow-down" />
-                  <span>Download Resume</span>
-                </a>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setActiveTab('resume')}
-                >
-                  <span>View Experience</span>
-                  <i className="fa-solid fa-arrow-right" />
-                </button>
-              </div>
-
-              <section className="service">
-                <h3 className="h3 service-title">Core Focus Areas</h3>
-                <ul className="service-list">
-                  <li className="service-item">
-                    <div className="service-icon-box">
-                      <i className="fa-solid fa-headset" />
+          <section id="projects" className="section">
+            <h2 className="section-title">Projects</h2>
+            <div className="list">
+              {PROJECTS.map((project) => (
+                <article key={project.title} className="project-card">
+                  <div className="item-head">
+                    <div>
+                      <h3 className="item-title">{project.title}</h3>
+                      <p className="item-sub">{project.category}</p>
                     </div>
-                    <div className="service-content-box">
-                      <h4 className="h4 service-item-title">Multichannel Support</h4>
-                      <p className="service-item-text">
-                        Delivering clear, empathetic support across voice, chat, and email while
-                        maintaining high CSAT and SLA adherence.
-                      </p>
+                    <div className="project-links">
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-link"
+                      >
+                        GitHub ↗
+                      </a>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-link"
+                      >
+                        Live ↗
+                      </a>
                     </div>
-                  </li>
-
-                  <li className="service-item">
-                    <div className="service-icon-box">
-                      <i className="fa-solid fa-screwdriver-wrench" />
-                    </div>
-                    <div className="service-content-box">
-                      <h4 className="h4 service-item-title">Incident Troubleshooting</h4>
-                      <p className="service-item-text">
-                        Performing root-cause and technical analysis to resolve cases efficiently
-                        and reduce mean time to resolution (MTTR).
-                      </p>
-                    </div>
-                  </li>
-
-                  <li className="service-item">
-                    <div className="service-icon-box">
-                      <i className="fa-solid fa-clipboard-check" />
-                    </div>
-                    <div className="service-content-box">
-                      <h4 className="h4 service-item-title">Data Annotation &amp; QA</h4>
-                      <p className="service-item-text">
-                        Ensuring data annotation accuracy, AI quality control, and compliance with
-                        established quality assurance standards.
-                      </p>
-                    </div>
-                  </li>
-
-                  <li className="service-item">
-                    <div className="service-icon-box">
-                      <i className="fa-solid fa-diagram-project" />
-                    </div>
-                    <div className="service-content-box">
-                      <h4 className="h4 service-item-title">Escalations &amp; Process</h4>
-                      <p className="service-item-text">
-                        Managing CRM &amp; ticketing workflows, structured escalations, and
-                        continuous process optimization.
-                      </p>
-                    </div>
-                  </li>
-                </ul>
-              </section>
-            </article>
-          )}
-
-          {activeTab === 'resume' && (
-            <article className="content-card">
-              <header className="resume-header">
-                <h2 className="h2 article-title">Resume</h2>
-                <a
-                  href="/Vishal_Vyas_Resume.pdf"
-                  download="Vishal_Vyas_Resume.pdf"
-                  className="btn btn-primary"
-                >
-                  <i className="fa-solid fa-file-arrow-down" />
-                  <span>Download Resume</span>
-                </a>
-              </header>
-
-              <section className="timeline">
-                <div className="title-wrapper">
-                  <div className="icon-box">
-                    <i className="fa-solid fa-briefcase" />
                   </div>
-                  <h3 className="h3">Experience</h3>
-                </div>
-
-                <ol className="timeline-list">
-                  {EXPERIENCE.map((item) => (
-                    <li key={`${item.company}-${item.period}`} className="timeline-item">
-                      <h4 className="h4 timeline-item-title">
-                        {item.role} — {item.company}
-                      </h4>
-                      <span className="timeline-meta">
-                        {item.period} | {item.location}
+                  <p className="project-desc">{project.description}</p>
+                  <div className="tags">
+                    {project.stack.map((tech) => (
+                      <span key={tech} className="tag">
+                        {tech}
                       </span>
-                      <ul className="timeline-points">
-                        {item.points.map((pt, idx) => (
-                          <li key={idx}>{pt}</li>
-                        ))}
-                      </ul>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-
-              <section className="timeline">
-                <div className="title-wrapper">
-                  <div className="icon-box">
-                    <i className="fa-solid fa-graduation-cap" />
+                    ))}
                   </div>
-                  <h3 className="h3">Education</h3>
-                </div>
+                </article>
+              ))}
+            </div>
+          </section>
 
-                <ol className="timeline-list">
-                  {EDUCATION.map((edu) => (
-                    <li key={edu.institution} className="timeline-item">
-                      <h4 className="h4 timeline-item-title">{edu.institution}</h4>
-                      <p className="timeline-text">{edu.degree}</p>
-                    </li>
-                  ))}
-                </ol>
-              </section>
+          <section id="skills" className="section">
+            <h2 className="section-title">Skills &amp; Credentials</h2>
 
-              <section className="resume-sub-section">
-                <h3 className="h3 section-heading">Skills</h3>
-                <div className="pill-grid">
-                  {SKILLS.map((skill) => (
-                    <span key={skill} className="accent-pill">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </section>
+            <div className="subsection">
+              <h3 className="sub-label">Core Competencies</h3>
+              <div className="tags">
+                {SKILLS.map((skill) => (
+                  <span key={skill} className="tag">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
 
-              <section className="resume-sub-section">
-                <h3 className="h3 section-heading">Languages</h3>
-                <div className="two-col-grid">
-                  {LANGUAGES.map((lang) => (
-                    <div key={lang.name} className="info-card">
-                      <strong>{lang.name}</strong>
-                      <span>{lang.level}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
+            <div className="subsection">
+              <h3 className="sub-label">Certifications</h3>
+              <div className="compact-list">
+                {CERTIFICATIONS.map((cert) => (
+                  <div key={cert.title} className="compact-row">
+                    <span className="compact-main">{cert.title}</span>
+                    <span className="compact-meta">{cert.issuer}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-              <section className="resume-sub-section">
-                <h3 className="h3 section-heading">Courses &amp; Certifications</h3>
-                <ul className="cert-list">
-                  {CERTIFICATIONS.map((cert) => (
-                    <li key={cert} className="cert-item">
-                      <i className="fa-solid fa-certificate" />
-                      <span>{cert}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </article>
-          )}
+            <div className="subsection">
+              <h3 className="sub-label">Languages</h3>
+              <div className="compact-list">
+                {LANGUAGES.map((lang) => (
+                  <div key={lang.name} className="compact-row">
+                    <span className="compact-main">{lang.name}</span>
+                    <span className="compact-meta">{lang.level}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
 
-          {activeTab === 'portfolio' && (
-            <article className="content-card">
-              <header>
-                <h2 className="h2 article-title">Portfolio</h2>
-              </header>
+          <section id="education" className="section">
+            <h2 className="section-title">Education</h2>
+            <div className="compact-list">
+              {EDUCATION.map((edu) => (
+                <div key={edu.school} className="compact-row">
+                  <span className="compact-main">{edu.school}</span>
+                  <span className="compact-meta">{edu.degree}</span>
+                </div>
+              ))}
+            </div>
+          </section>
 
-              <section className="projects">
-                <ul className="project-list">
-                  {PROJECTS.map((project) => (
-                    <li key={project.title} className="project-card">
-                      <div className="project-top">
-                        <span className="project-category">{project.category}</span>
-                        <h3 className="h3 project-title">{project.title}</h3>
-                        <p className="project-desc">{project.desc}</p>
-                      </div>
-                      <div className="pill-grid">
-                        {project.stack.map((tech) => (
-                          <span key={tech} className="stack-pill">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="project-links">
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-secondary"
-                        >
-                          <i className="fa-brands fa-github" />
-                          <span>Source Code</span>
-                        </a>
-                        <a
-                          href={project.liveLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-primary"
-                        >
-                          <i className="fa-solid fa-arrow-up-right-from-square" />
-                          <span>Live Site</span>
-                        </a>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </article>
-          )}
+          <section id="contact" className="section">
+            <h2 className="section-title">Contact</h2>
+            <div className="compact-list">
+              <div className="compact-row">
+                <span className="compact-meta">Email</span>
+                <a href="mailto:vyasvishal6@gmail.com" className="contact-link">
+                  vyasvishal6@gmail.com
+                </a>
+              </div>
+              <div className="compact-row">
+                <span className="compact-meta">Phone</span>
+                <a href="tel:+919885562230" className="contact-link">
+                  (+91) 98855 62230
+                </a>
+              </div>
+              <div className="compact-row">
+                <span className="compact-meta">Location</span>
+                <span className="compact-main">Telangana, India</span>
+              </div>
+              <div className="compact-row">
+                <span className="compact-meta">Resume</span>
+                <a
+                  href="/Vishal_Vyas_Resume.pdf"
+                  download="Vishal_Vyas_Resume.pdf"
+                  className="contact-link"
+                >
+                  Download PDF ↓
+                </a>
+              </div>
+            </div>
+          </section>
+        </main>
 
-          {activeTab === 'contact' && (
-            <article className="content-card">
-              <header>
-                <h2 className="h2 article-title">Contact</h2>
-              </header>
-
-              <section className="contact-cards">
-                <div className="info-card">
-                  <strong>Email</strong>
-                  <a href="mailto:vyasvishal6@gmail.com">vyasvishal6@gmail.com</a>
-                </div>
-                <div className="info-card">
-                  <strong>Phone</strong>
-                  <a href="tel:+919885562230">(+91) 98855 62230</a>
-                </div>
-                <div className="info-card">
-                  <strong>Location</strong>
-                  <span>Telangana, India</span>
-                </div>
-                <div className="info-card">
-                  <strong>LinkedIn</strong>
-                  <a
-                    href="https://www.linkedin.com/in/vyasvishal6"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    linkedin.com/in/vyasvishal6
-                  </a>
-                </div>
-                <div className="info-card">
-                  <strong>GitHub</strong>
-                  <a
-                    href="https://github.com/vyasvishal6"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    github.com/vyasvishal6
-                  </a>
-                </div>
-              </section>
-            </article>
-          )}
-        </div>
-      </main>
+        <footer className="footer">
+          <div className="container footer-inner">
+            <span>© {new Date().getFullYear()} Vishal Vyas</span>
+            <span>Built with Next.js · Deployed on Vercel</span>
+          </div>
+        </footer>
+      </div>
 
       <style jsx global>{`
         :root {
-          --bg-dark: #121212;
-          --surface: #1e1e1f;
-          --surface-2: #2b2b2c;
-          --border: #383838;
-          --text: #fafafa;
-          --text-muted: #d6d6d6;
-          --accent: #ffdb70;
-          --accent-2: #ffbc5e;
+          --bg: #0b0b0d;
+          --surface: #121216;
+          --border: #232329;
+          --text: #f4f4f5;
+          --text-muted: #a1a1aa;
+          --text-subtle: #71717a;
+          --accent: #e4e4e7;
         }
 
         * {
@@ -572,11 +386,21 @@ export default function Home() {
           padding: 0;
         }
 
-        body {
-          background: var(--bg-dark);
+        html {
+          scroll-behavior: smooth;
+          background: var(--bg);
           color: var(--text);
-          font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-          line-height: 1.6;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+            Roboto, sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.65;
+          font-size: 15px;
         }
 
         a {
@@ -584,506 +408,345 @@ export default function Home() {
           text-decoration: none;
         }
 
-        ul,
-        ol {
-          list-style: none;
-        }
-
-        .page-shell {
-          max-width: 1200px;
-          margin: 40px auto;
-          padding: 0 20px;
-          display: grid;
-          grid-template-columns: 300px 1fr;
-          gap: 24px;
-          align-items: start;
-        }
-
-        .sidebar,
-        .content-card {
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: 20px;
-          padding: 28px;
-          box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
-        }
-
-        .sidebar {
-          position: sticky;
-          top: 24px;
-        }
-
-        .sidebar-info {
+        .page {
+          min-height: 100vh;
           display: flex;
           flex-direction: column;
+        }
+
+        .topbar {
+          position: sticky;
+          top: 0;
+          z-index: 20;
+          background: rgba(11, 11, 13, 0.85);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid var(--border);
+          padding: 16px 24px;
+          display: flex;
           align-items: center;
-          text-align: center;
-          gap: 14px;
+          justify-content: space-between;
+          gap: 16px;
         }
 
-        .avatar-box {
-          width: 112px;
-          height: 112px;
-          border-radius: 24px;
-          overflow: hidden;
-          background: var(--surface-2);
-          border: 2px solid var(--border);
+        .brand {
+          font-weight: 600;
+          font-size: 15px;
+          letter-spacing: -0.01em;
+          color: var(--text);
         }
 
-        .avatar-box img {
+        .nav {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+
+        .nav a {
+          font-size: 13.5px;
+          color: var(--text-muted);
+          transition: color 0.15s ease;
+        }
+
+        .nav a:hover {
+          color: var(--text);
+        }
+
+        .container {
           width: 100%;
-          height: 100%;
+          max-width: 720px;
+          margin: 0 auto;
+          padding: 0 24px;
+        }
+
+        main.container {
+          flex: 1;
+          padding-top: 64px;
+          padding-bottom: 72px;
+        }
+
+        .hero {
+          padding-bottom: 48px;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .hero-header {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          margin-bottom: 24px;
+        }
+
+        .avatar {
+          width: 72px;
+          height: 72px;
+          border-radius: 50%;
           object-fit: cover;
+          border: 1px solid var(--border);
+          flex-shrink: 0;
         }
 
         .name {
-          font-size: 1.45rem;
-          font-weight: 600;
-        }
-
-        .title {
-          display: inline-block;
-          margin-top: 6px;
-          padding: 5px 12px;
-          border-radius: 8px;
-          background: var(--surface-2);
-          color: var(--accent);
-          font-size: 0.78rem;
-          font-weight: 500;
-        }
-
-        .info-more-btn {
-          display: none;
-          align-items: center;
-          gap: 8px;
-          background: var(--surface-2);
-          color: var(--accent);
-          border: 1px solid var(--border);
-          border-radius: 10px;
-          padding: 6px 12px;
-          cursor: pointer;
-          font-size: 0.8rem;
-        }
-
-        .separator {
-          height: 1px;
-          background: var(--border);
-          margin: 20px 0;
-        }
-
-        .contacts-list {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-        }
-
-        .contact-item {
-          display: flex;
-          align-items: center;
-          gap: 14px;
-        }
-
-        .icon-box {
-          width: 40px;
-          height: 40px;
-          min-width: 40px;
-          border-radius: 12px;
-          background: var(--surface-2);
-          border: 1px solid var(--border);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: var(--accent);
-        }
-
-        .contact-title {
-          font-size: 0.72rem;
-          text-transform: uppercase;
-          color: #9f9f9f;
-        }
-
-        .contact-link,
-        .contact-text {
-          font-size: 0.85rem;
+          font-size: 28px;
+          font-weight: 700;
+          letter-spacing: -0.03em;
+          line-height: 1.2;
           color: var(--text);
-          word-break: break-word;
         }
 
-        .contact-link:hover {
-          color: var(--accent);
+        .role {
+          font-size: 15px;
+          color: var(--text-muted);
+          margin-top: 4px;
         }
 
-        .sidebar-actions {
-          margin-bottom: 18px;
+        .location {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 12.5px;
+          color: var(--text-subtle);
+          margin-top: 4px;
         }
 
-        .social-list {
-          display: flex;
-          justify-content: center;
-          gap: 14px;
+        .bio {
+          color: var(--text-muted);
+          font-size: 15.5px;
+          line-height: 1.7;
+          max-width: 64ch;
         }
 
-        .social-link {
-          width: 36px;
-          height: 36px;
-          border-radius: 10px;
-          background: var(--surface-2);
-          border: 1px solid var(--border);
+        .actions {
           display: flex;
           align-items: center;
-          justify-content: center;
-          color: var(--text-muted);
-          transition: color 0.2s, border-color 0.2s;
-        }
-
-        .social-link:hover {
-          color: var(--accent);
-          border-color: var(--accent);
-        }
-
-        .main-content {
-          position: relative;
-        }
-
-        .navbar {
-          background: rgba(43, 43, 44, 0.85);
-          border: 1px solid var(--border);
-          border-radius: 16px;
-          padding: 8px 16px;
-          margin-bottom: 18px;
-        }
-
-        .navbar-list {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-        }
-
-        .navbar-link {
-          background: transparent;
-          border: none;
-          color: var(--text-muted);
-          font-family: inherit;
-          font-size: 0.92rem;
-          font-weight: 500;
-          padding: 8px 14px;
-          border-radius: 10px;
-          cursor: pointer;
-          transition: color 0.2s, background 0.2s;
-        }
-
-        .navbar-link:hover,
-        .navbar-link.active {
-          color: var(--accent);
-          background: var(--surface-2);
-        }
-
-        .article-title {
-          font-size: 1.75rem;
-          font-weight: 600;
-          margin-bottom: 20px;
-          padding-bottom: 12px;
-          border-bottom: 3px solid var(--accent);
-          display: inline-block;
-        }
-
-        .about-text p {
-          color: var(--text-muted);
-          margin-bottom: 14px;
-          font-size: 0.95rem;
-        }
-
-        .cta-row {
-          display: flex;
           flex-wrap: wrap;
           gap: 12px;
-          margin: 22px 0 30px;
-        }
-
-        .btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          padding: 10px 18px;
-          border-radius: 12px;
-          font-family: inherit;
-          font-size: 0.88rem;
-          font-weight: 500;
-          cursor: pointer;
-          border: 1px solid transparent;
-          transition: transform 0.15s, opacity 0.15s;
-        }
-
-        .btn:hover {
-          transform: translateY(-1px);
+          margin-top: 28px;
         }
 
         .btn-primary {
-          background: linear-gradient(135deg, var(--accent), var(--accent-2));
-          color: #121212;
-          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 9px 16px;
+          font-size: 13.5px;
+          font-weight: 500;
+          background: var(--text);
+          color: var(--bg);
+          border-radius: 6px;
+          transition: opacity 0.15s ease;
+        }
+
+        .btn-primary:hover {
+          opacity: 0.9;
         }
 
         .btn-secondary {
-          background: var(--surface-2);
-          border-color: var(--border);
-          color: var(--accent);
-        }
-
-        .full-width {
-          width: 100%;
-        }
-
-        .service-title,
-        .section-heading {
-          font-size: 1.25rem;
-          font-weight: 600;
-          margin-bottom: 16px;
-        }
-
-        .service-list {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 16px;
-        }
-
-        .service-item {
-          display: flex;
-          gap: 14px;
-          background: var(--surface-2);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 8px 14px;
+          font-size: 13.5px;
+          color: var(--text);
+          background: var(--surface);
           border: 1px solid var(--border);
-          border-radius: 14px;
-          padding: 18px;
+          border-radius: 6px;
+          transition: border-color 0.15s ease;
         }
 
-        .service-icon-box {
-          font-size: 1.35rem;
-          color: var(--accent);
-          padding-top: 2px;
+        .btn-secondary:hover {
+          border-color: var(--text-subtle);
         }
 
-        .service-item-title {
-          font-size: 1rem;
-          font-weight: 600;
-          margin-bottom: 6px;
-        }
-
-        .service-item-text {
-          font-size: 0.86rem;
+        .btn-link {
+          font-size: 13.5px;
           color: var(--text-muted);
+          padding: 6px 4px;
+          transition: color 0.15s ease;
         }
 
-        .resume-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          flex-wrap: wrap;
-          gap: 12px;
-          margin-bottom: 12px;
+        .btn-link:hover {
+          color: var(--text);
         }
 
-        .timeline {
-          margin-bottom: 30px;
+        .section {
+          padding: 48px 0;
+          border-bottom: 1px solid var(--border);
         }
 
-        .title-wrapper {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          margin-bottom: 18px;
+        .section:last-of-type {
+          border-bottom: none;
+          padding-bottom: 0;
         }
 
-        .timeline-list {
-          border-left: 2px solid var(--border);
-          margin-left: 19px;
-          padding-left: 22px;
+        .section-title {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 12px;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--text-subtle);
+          margin-bottom: 28px;
+        }
+
+        .list {
           display: flex;
           flex-direction: column;
-          gap: 20px;
+          gap: 32px;
         }
 
-        .timeline-item {
-          position: relative;
+        .item-head {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
         }
 
-        .timeline-item::before {
-          content: '';
-          position: absolute;
-          left: -29px;
-          top: 6px;
-          width: 12px;
-          height: 12px;
-          border-radius: 50%;
-          background: var(--accent);
-          box-shadow: 0 0 0 4px var(--surface-2);
-        }
-
-        .timeline-item-title {
-          font-size: 1rem;
+        .item-title {
+          font-size: 16px;
           font-weight: 600;
+          letter-spacing: -0.01em;
+          color: var(--text);
         }
 
-        .timeline-meta {
-          display: inline-block;
-          color: var(--accent);
-          font-size: 0.84rem;
-          margin: 4px 0 8px;
-        }
-
-        .timeline-text {
+        .item-sub {
+          font-size: 14px;
           color: var(--text-muted);
-          font-size: 0.9rem;
+          margin-top: 2px;
         }
 
-        .timeline-points {
+        .item-meta {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 12.5px;
+          color: var(--text-subtle);
+          white-space: nowrap;
+        }
+
+        .points {
+          margin-top: 12px;
+          padding-left: 18px;
           display: flex;
           flex-direction: column;
           gap: 6px;
           color: var(--text-muted);
-          font-size: 0.88rem;
-          padding-left: 16px;
-          list-style: disc;
-        }
-
-        .resume-sub-section {
-          margin-top: 26px;
-        }
-
-        .pill-grid {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-        }
-
-        .accent-pill,
-        .stack-pill {
-          background: var(--surface-2);
-          border: 1px solid var(--border);
-          color: var(--text);
-          padding: 7px 13px;
-          border-radius: 10px;
-          font-size: 0.84rem;
-        }
-
-        .accent-pill:hover {
-          border-color: var(--accent);
-          color: var(--accent);
-        }
-
-        .two-col-grid,
-        .contact-cards {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 14px;
-        }
-
-        .info-card {
-          background: var(--surface-2);
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          padding: 14px 16px;
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-          font-size: 0.88rem;
-        }
-
-        .info-card strong {
-          color: var(--accent);
-          font-size: 0.82rem;
-          text-transform: uppercase;
-        }
-
-        .info-card a:hover {
-          color: var(--accent);
-        }
-
-        .cert-list {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .cert-item {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          background: var(--surface-2);
-          border: 1px solid var(--border);
-          border-radius: 12px;
-          padding: 12px 16px;
-          font-size: 0.9rem;
-        }
-
-        .cert-item i {
-          color: var(--accent);
-        }
-
-        .project-list {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 18px;
+          font-size: 14.5px;
         }
 
         .project-card {
-          background: var(--surface-2);
+          background: var(--surface);
           border: 1px solid var(--border);
-          border-radius: 16px;
-          padding: 22px;
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-        }
-
-        .project-category {
-          color: var(--accent);
-          font-size: 0.78rem;
-          font-weight: 600;
-          text-transform: uppercase;
-        }
-
-        .project-title {
-          font-size: 1.2rem;
-          margin: 4px 0 8px;
-        }
-
-        .project-desc {
-          color: var(--text-muted);
-          font-size: 0.9rem;
+          border-radius: 10px;
+          padding: 20px;
         }
 
         .project-links {
           display: flex;
-          flex-wrap: wrap;
+          align-items: center;
           gap: 12px;
         }
 
-        @media (max-width: 900px) {
-          .page-shell {
-            grid-template-columns: 1fr;
+        .project-desc {
+          margin-top: 12px;
+          font-size: 14.5px;
+          color: var(--text-muted);
+        }
+
+        .tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-top: 14px;
+        }
+
+        .tag {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 12px;
+          color: var(--text-muted);
+          background: var(--surface);
+          border: 1px solid var(--border);
+          padding: 4px 10px;
+          border-radius: 5px;
+        }
+
+        .subsection + .subsection {
+          margin-top: 32px;
+        }
+
+        .sub-label {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--text);
+          margin-bottom: 12px;
+        }
+
+        .compact-list {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .compact-row {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
+          padding-bottom: 12px;
+          border-bottom: 1px solid rgba(35, 35, 41, 0.6);
+        }
+
+        .compact-row:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+
+        .compact-main {
+          font-size: 14.5px;
+          color: var(--text);
+        }
+
+        .compact-meta {
+          font-size: 13.5px;
+          color: var(--text-muted);
+        }
+
+        .contact-link {
+          font-size: 14.5px;
+          color: var(--text);
+          border-bottom: 1px solid var(--border);
+          transition: border-color 0.15s ease;
+        }
+
+        .contact-link:hover {
+          border-color: var(--text);
+        }
+
+        .footer {
+          border-top: 1px solid var(--border);
+          padding: 24px 0;
+        }
+
+        .footer-inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+          font-size: 12.5px;
+          color: var(--text-subtle);
+        }
+
+        @media (max-width: 640px) {
+          .topbar {
+            flex-direction: column;
+            align-items: flex-start;
           }
 
-          .sidebar {
-            position: static;
+          main.container {
+            padding-top: 40px;
           }
 
-          .info-more-btn {
-            display: inline-flex;
-          }
-
-          .sidebar-info-more {
-            display: none;
-          }
-
-          .sidebar.active .sidebar-info-more {
-            display: block;
-          }
-
-          .service-list,
-          .two-col-grid,
-          .contact-cards {
-            grid-template-columns: 1fr;
+          .name {
+            font-size: 24px;
           }
         }
       `}</style>
