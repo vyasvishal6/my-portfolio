@@ -300,7 +300,7 @@ export default function Home() {
               <section className="hero-section">
                 <div className="hero-avatar-wrap">
                   <img
-                    src="/3a10e8ef-177b-4674-a1cb-f24afbbe5152.webp"
+                    src="/Img_2026_12_12_21_37_05.jpeg"
                     alt="Vishal Vyas"
                     className="hero-avatar"
                   />
